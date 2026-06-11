@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APP Usuarios — DCyT</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 1rem;
+            background: #f0fdf4;
+            color: #1e293b;
+        }
+
+        h1 {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            margin-bottom: 1.2rem;
+            color: #065f46;
+            border-left: 4px solid #059669;
+            padding-left: 0.75rem;
+        }
+
+        h2 {
+            font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+            border-bottom: 1px solid #bbf7d0;
+            padding-bottom: 6px;
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            color: #134e4a;
+        }
+
+        section {
+            margin-bottom: 1.25rem;
+            background: #fff;
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,.06);
+        }
+
+        /* ── Grid de inputs ─────────────────────────────── */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 7px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            background: #f8fafc;
+            color: #1e293b;
+            transition: border-color .2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #059669;
+            background: #fff;
+        }
+
+        /* ── Botones ─────────────────────────────────────── */
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        button {
+            padding: 7px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #059669;
+            color: #fff;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background .2s;
+            white-space: nowrap;
+        }
+
+        button:hover { background: #047857; }
+
+        #usuario_btnMarcarFallando { background: #dc2626; }
+        #usuario_btnMarcarFallando:hover { background: #b91c1c; }
+
+        /* ── Cards de equipos ────────────────────────────── */
+        #usuario_outListaEquipos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+        }
+
+        .card p {
+            margin: 3px 0;
+            font-size: 0.875rem;
+        }
+
+        /* ── Badges de estado ────────────────────────────── */
+        .estado {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .estado-disponible    { background: #d1fae5; color: #065f46; }
+        .estado-fallando      { background: #fee2e2; color: #991b1b; }
+        .estado-mantenimiento { background: #fef3c7; color: #92400e; }
+
+        .hint {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin: 0 0 8px;
+        }
+
+        /* ── Mobile ──────────────────────────────────────── */
+        @media (max-width: 480px) {
+            body { padding: 0.6rem; }
+            section { padding: 0.75rem; }
+            .input-grid { grid-template-columns: 1fr; }
+            #usuario_outListaEquipos { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body id="page-usuarios">
+    <h1>Centro de Computación DCyT — APP Usuario</h1>
+
+    <section id="usuarios">
+
+        <!-- ── Filtros ──────────────────────────────────── -->
+        <h2>Filtrar equipos</h2>
+        <div class="input-grid">
+            <input type="number" id="usuario_inLaboratorio" placeholder="Laboratorio (nº)" />
+            <input type="text"   id="usuario_inProcesador"  placeholder="Procesador" />
+            <input type="number" id="usuario_inMemoria"     placeholder="Memoria (GB)" />
+        </div>
+        <div class="btn-row">
+            <button id="usuario_btnListar">Ver todos</button>
+            <button id="usuario_btnFiltrar">Filtrar</button>
+        </div>
+
+        <!-- ── Reportar fallando ────────────────────────── -->
+        <h2 style="margin-top:1.25rem">Reportar equipo fallando</h2>
+        <p class="hint">Copia el <b>Código</b> que aparece en la tarjeta del equipo que está fallando.</p>
+        <div class="input-grid" style="max-width: 340px;">
+            <input type="text" id="usuario_inCodigoEquipo" placeholder="Código del equipo (ej: 3)" />
+        </div>
+        <div class="btn-row">
+            <button id="usuario_btnMarcarFallando">Marcar como Fallando</button>
+        </div>
+
+        <!-- ── Listado ──────────────────────────────────── -->
+        <h2 style="margin-top:1.25rem">Equipos disponibles</h2>
+        <div id="usuario_outListaEquipos">Cargando equipos...</div>
+
+    </section>
+
+    <script type="module" src="./dist/index.js"></script>
+</body>
+</html>
